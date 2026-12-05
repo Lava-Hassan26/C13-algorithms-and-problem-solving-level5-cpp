@@ -178,17 +178,37 @@ public:
 
 	void Reverse()
 	{
+		if (_head == nullptr || _head->next == nullptr)
+			return;
+
 		Node* current = _head;
-		Node* temp = nullptr;
-		while (current != NULL)
+		Node* newHead = nullptr;
+
+		while (current != nullptr)
 		{
-			temp = current->prev;
+			newHead = current;
+
+			Node* temp = current->prev;
 			current->prev = current->next;
 			current->next = temp;
+
 			current = current->prev;
 		}
-		if (temp != nullptr)
-			_head = temp->prev;
+
+		_head = newHead;
+	}
+
+	Node* GetNode(short index)
+	{
+		if (index < 0 || index>_size - 1)
+			return nullptr;
+
+		Node* current = _head;
+		for (short i = 0; i < index; i++)
+		{
+			current = current->next;
+		}
+		return current;
 	}
 
 	void PrintList()

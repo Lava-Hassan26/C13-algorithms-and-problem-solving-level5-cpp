@@ -14,13 +14,11 @@ int main()
     dbLinkedList.InsertAtBeginning(1);
     dbLinkedList.InsertAtBeginning(0);
 
-
     dbLinkedList.PrintList();
-    cout << dbLinkedList.Size() << endl;
 
-    dbLinkedList.Reverse();
+    clsMyDoublyLinkedList<int> ::Node* node;
+    node = dbLinkedList.GetNode(5);
 
-    dbLinkedList.PrintList();
-    cout << dbLinkedList.Size() << endl;
+    cout << node->value << endl;
     return 0;
 }
