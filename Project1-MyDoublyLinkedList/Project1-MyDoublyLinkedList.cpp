@@ -15,8 +15,8 @@ int main()
     dbLinkedList.InsertAtBeginning(0);
 
     dbLinkedList.PrintList();
-
-    cout << dbLinkedList.GetItemValue(1) << endl;
+    dbLinkedList.UpdateItemValue(2, 200);
+    dbLinkedList.PrintList();
 
     return 0;
 }

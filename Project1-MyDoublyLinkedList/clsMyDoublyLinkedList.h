@@ -211,13 +211,24 @@ public:
 		return current;
 	}
 
-	T GetItemValue(int index)
+	T GetItemValue(short index)
 	{
 		Node* node = GetNode(index);
 		if (node == nullptr)
 			throw out_of_range("Index out of range");
 
 		return node->value;
+	}
+
+	bool UpdateItemValue(short index, T value)
+	{
+		Node* node = GetNode(index);
+
+		if (node == nullptr)
+			return false;
+
+		node->value = value;
+		return true;
 	}
 
 	void PrintList()
