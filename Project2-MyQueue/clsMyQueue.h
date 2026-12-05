@@ -40,4 +40,44 @@ public:
 	{
 		return _myList.GetItemValue(Size() - 1);
 	}
+
+	T GetItemValue(short index)
+	{
+		return _myList.GetItemValue(index);
+	}
+
+	void Reverse()
+	{
+		_myList.Reverse();
+	}
+
+	bool UpdateItemValue(short index, T value)
+	{
+		return _myList.UpdateItemValue(index, value);
+	}
+
+	bool InsertAfter(short index, T value)
+	{
+		return _myList.InsertAfter(index, value);
+	}
+
+	void InsertAtFront(T value)
+	{
+		_myList.InsertAtBeginning(value);
+	}
+
+	void InsertAtBack(T value)
+	{
+		_myList.InsertAtEnd(value);
+	}
+
+	void Clear()
+	{
+		_myList.Clear();
+	}
+
+	bool IsEmpty()
+	{
+		return _myList.IsEmpty();
+	}
 };
