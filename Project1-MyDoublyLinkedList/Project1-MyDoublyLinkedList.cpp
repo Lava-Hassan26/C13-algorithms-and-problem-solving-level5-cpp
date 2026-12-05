@@ -16,9 +16,7 @@ int main()
 
     dbLinkedList.PrintList();
 
-    clsMyDoublyLinkedList<int> ::Node* node;
-    node = dbLinkedList.GetNode(5);
+    cout << dbLinkedList.GetItemValue(1) << endl;
 
-    cout << node->value << endl;
     return 0;
 }

@@ -211,6 +211,15 @@ public:
 		return current;
 	}
 
+	T GetItemValue(int index)
+	{
+		Node* node = GetNode(index);
+		if (node == nullptr)
+			throw out_of_range("Index out of range");
+
+		return node->value;
+	}
+
 	void PrintList()
 	{
 		Node* current = _head;
