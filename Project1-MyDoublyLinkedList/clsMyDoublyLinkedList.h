@@ -11,28 +11,32 @@ public:
 	public:
 		T value;
 		Node* prev = nullptr;
-		Node* next; = nullptr;
+		Node* next = nullptr;
 	};
 
-	Node* head = NULL;
+private:
+	Node* _head = NULL;
+	int _size = 0;
 
+public:
 	void InsertAtBeginning(T value)
 	{
 		Node* newNode = new Node();
 
 		newNode->value = value;
 		newNode->prev = NULL;
-		newNode->next = head;
+		newNode->next = _head;
 
-		if (head != NULL)
-			head->prev = newNode;
+		if (_head != NULL)
+			_head->prev = newNode;
 
-		head = newNode;
+		_head = newNode;
+		_size++;
 	}
 
 	Node* Find(T value)
 	{
-		Node* current = head;
+		Node* current = _head;
 		while (current != NULL)
 		{
 			if (current->value == value)
@@ -56,6 +60,7 @@ public:
 		if (afterNode->next != NULL)
 			afterNode->next->prev = newNode;
 		afterNode->next = newNode;
+		_size++;
 	}
 
 	void InsertAtEnd(T value)
@@ -64,14 +69,14 @@ public:
 		newNode->value = value;
 		newNode->next = NULL;
 
-		if (head == NULL)
+		if (_head == NULL)
 		{
-			newNode->prev = head;
-			head = newNode;
+			newNode->prev = _head;
+			_head = newNode;
 			return;
 		}
 
-		Node* last = head;
+		Node* last = _head;
 		while (last->next != NULL)
 		{
 			last = last->next;
@@ -79,15 +84,16 @@ public:
 
 		newNode->prev = last;
 		last->next = newNode;
+		_size++;
 	}
 
 	void DeleteNode(Node*& node)
 	{
-		if (head == NULL || node == NULL)
+		if (_head == NULL || node == NULL)
 			return;
 
-		if (head == node)
-			head = node->next;
+		if (_head == node)
+			_head = node->next;
 
 		if (node->next != NULL)
 			node->next->prev = node->prev;
@@ -97,42 +103,44 @@ public:
 
 		delete node;
 		node = nullptr;
+		_size--;
 	}
 
 	void DeleteFirstNode()
 	{
-		if (head == NULL)
+		if (_head == NULL)
 			return;
 
-		if (head->next == NULL)
+		if (_head->next == NULL)
 		{
-			delete head;
-			head = nullptr;
+			delete _head;
+			_head = nullptr;
 			return;
 		}
 
-		Node* firstNode = head;
+		Node* firstNode = _head;
 
-		head->next->prev = NULL;
-		head = head->next;
+		_head->next->prev = NULL;
+		_head = _head->next;
 
 		delete firstNode;
 		firstNode = NULL;
+		_size--;
 	}
 
 	void DeleteLastNode()
 	{
-		if (head == NULL)
+		if (_head == NULL)
 			return;
 
-		if (head->next == NULL)
+		if (_head->next == NULL)
 		{
-			delete head;
-			head = nullptr;
+			delete _head;
+			_head = nullptr;
 			return;
 		}
 
-		Node* lastNode = head;
+		Node* lastNode = _head;
 		while (lastNode->next != NULL)
 		{
 			lastNode = lastNode->next;
@@ -141,11 +149,18 @@ public:
 		lastNode->prev->next = NULL;
 		delete lastNode;
 		lastNode = nullptr;
+
+		_size--;
+	}
+
+	int Siz()
+	{
+		return _size;
 	}
 
 	void PrintList()
 	{
-		Node* current = head;
+		Node* current = _head;
 		while (current != NULL)
 		{
 			cout << current->value << " ";

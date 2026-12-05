@@ -8,13 +8,15 @@ int main()
     clsMyDoublyLinkedList <int> dbLinkedList;
 
     dbLinkedList.InsertAtBeginning(5);
+    dbLinkedList.InsertAtBeginning(4);
+    dbLinkedList.InsertAtBeginning(3);
+    dbLinkedList.InsertAtBeginning(2);
+    dbLinkedList.InsertAtBeginning(1);
+    dbLinkedList.InsertAtBeginning(0);
 
 
     dbLinkedList.PrintList();
-
-    dbLinkedList.DeleteFirstNode();  
-    dbLinkedList.PrintList();
-
+    cout << dbLinkedList.Siz() << endl;
 
     return 0;
 }
