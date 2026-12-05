@@ -1,0 +1,156 @@
+#pragma once
+#include <iostream>
+
+using namespace std;
+
+template<typename T> class clsMyDoublyLinkedList
+{
+public:
+	class Node
+	{
+	public:
+		T value;
+		Node* prev = nullptr;
+		Node* next; = nullptr;
+	};
+
+	Node* head = NULL;
+
+	void InsertAtBeginning(T value)
+	{
+		Node* newNode = new Node();
+
+		newNode->value = value;
+		newNode->prev = NULL;
+		newNode->next = head;
+
+		if (head != NULL)
+			head->prev = newNode;
+
+		head = newNode;
+	}
+
+	Node* Find(T value)
+	{
+		Node* current = head;
+		while (current != NULL)
+		{
+			if (current->value == value)
+				return current;
+			current = current->next;
+		}
+		return NULL;
+	}
+
+	void InsertAfter(Node*& afterNode, T value)
+	{
+		if (afterNode == NULL)
+			return;
+
+		Node* newNode = new Node();
+		newNode->value = value;
+
+		newNode->prev = afterNode;
+		newNode->next = afterNode->next;
+
+		if (afterNode->next != NULL)
+			afterNode->next->prev = newNode;
+		afterNode->next = newNode;
+	}
+
+	void InsertAtEnd(T value)
+	{
+		Node* newNode = new Node();
+		newNode->value = value;
+		newNode->next = NULL;
+
+		if (head == NULL)
+		{
+			newNode->prev = head;
+			head = newNode;
+			return;
+		}
+
+		Node* last = head;
+		while (last->next != NULL)
+		{
+			last = last->next;
+		}
+
+		newNode->prev = last;
+		last->next = newNode;
+	}
+
+	void DeleteNode(Node*& node)
+	{
+		if (head == NULL || node == NULL)
+			return;
+
+		if (head == node)
+			head = node->next;
+
+		if (node->next != NULL)
+			node->next->prev = node->prev;
+
+		if (node->prev != NULL)
+			node->prev->next = node->next;
+
+		delete node;
+		node = nullptr;
+	}
+
+	void DeleteFirstNode()
+	{
+		if (head == NULL)
+			return;
+
+		if (head->next == NULL)
+		{
+			delete head;
+			head = nullptr;
+			return;
+		}
+
+		Node* firstNode = head;
+
+		head->next->prev = NULL;
+		head = head->next;
+
+		delete firstNode;
+		firstNode = NULL;
+	}
+
+	void DeleteLastNode()
+	{
+		if (head == NULL)
+			return;
+
+		if (head->next == NULL)
+		{
+			delete head;
+			head = nullptr;
+			return;
+		}
+
+		Node* lastNode = head;
+		while (lastNode->next != NULL)
+		{
+			lastNode = lastNode->next;
+		}
+
+		lastNode->prev->next = NULL;
+		delete lastNode;
+		lastNode = nullptr;
+	}
+
+	void PrintList()
+	{
+		Node* current = head;
+		while (current != NULL)
+		{
+			cout << current->value << " ";
+			current = current->next;
+		}
+		cout << endl;
+	}
+};
