@@ -18,7 +18,7 @@ int main()
     dbLinkedList.PrintList();
     cout << dbLinkedList.Size() << endl;
 
-    dbLinkedList.Clear();
+    dbLinkedList.Reverse();
 
     dbLinkedList.PrintList();
     cout << dbLinkedList.Size() << endl;

@@ -176,6 +176,21 @@ public:
 		_size = 0;
 	}
 
+	void Reverse()
+	{
+		Node* current = _head;
+		Node* temp = nullptr;
+		while (current != NULL)
+		{
+			temp = current->prev;
+			current->prev = current->next;
+			current->next = temp;
+			current = current->prev;
+		}
+		if (temp != nullptr)
+			_head = temp->prev;
+	}
+
 	void PrintList()
 	{
 		Node* current = _head;
