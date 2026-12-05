@@ -15,10 +15,11 @@ public:
 	};
 
 private:
-	Node* _head = NULL;
 	int _size = 0;
 
 public:
+	Node* _head = NULL;
+
 	void InsertAtBeginning(T value)
 	{
 		Node* newNode = new Node();
@@ -73,6 +74,7 @@ public:
 		{
 			newNode->prev = _head;
 			_head = newNode;
+			_size++;
 			return;
 		}
 
@@ -115,6 +117,7 @@ public:
 		{
 			delete _head;
 			_head = nullptr;
+			_size--;
 			return;
 		}
 
@@ -137,6 +140,7 @@ public:
 		{
 			delete _head;
 			_head = nullptr;
+			_size--;
 			return;
 		}
 
@@ -153,7 +157,7 @@ public:
 		_size--;
 	}
 
-	int Siz()
+	int Size()
 	{
 		return _size;
 	}
@@ -161,6 +165,15 @@ public:
 	bool IsEmpty()
 	{
 		return _size == 0;
+	}
+
+	void Clear()
+	{
+		while (_head != NULL)
+		{
+			DeleteFirstNode();
+		}
+		_size = 0;
 	}
 
 	void PrintList()
