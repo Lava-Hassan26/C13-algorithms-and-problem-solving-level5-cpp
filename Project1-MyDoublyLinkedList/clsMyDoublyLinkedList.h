@@ -231,6 +231,17 @@ public:
 		return true;
 	}
 
+	bool InsertAfter(short index, T value)
+	{
+		Node* afterNode = GetNode(index);
+
+		if (afterNode == nullptr)
+			return false;
+
+		InsertAfter(afterNode, value);
+		return true;
+	}
+
 	void PrintList()
 	{
 		Node* current = _head;

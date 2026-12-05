@@ -15,7 +15,9 @@ int main()
     dbLinkedList.InsertAtBeginning(0);
 
     dbLinkedList.PrintList();
-    dbLinkedList.UpdateItemValue(2, 200);
+    
+    dbLinkedList.InsertAfter(4, 400);
+
     dbLinkedList.PrintList();
 
     return 0;
