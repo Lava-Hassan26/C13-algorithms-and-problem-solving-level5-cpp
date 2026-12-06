@@ -160,4 +160,29 @@ public:
 		DeleteItemAt(index);
 		return true
 	}
+
+	void InsertAt(int index, T value)
+	{
+		if (dynamicArr == nullptr || index < 0 || index > _size)
+			return;
+
+		tempArr = new T[++_size];
+
+		for (int i = 0; i < index; i++)
+		{
+			tempArr[i] = dynamicArr[i];
+		}
+
+		tempArr[index] = value;
+
+		for (int i = index; i < _size; i++)
+		{
+			tempArr[i + 1] = dynamicArr[i];
+		}
+
+		_size++;
+		delete[] dynamicArr;
+		dynamicArr = tempArr;
+		tempArr = nullptr;
+	}
 };
