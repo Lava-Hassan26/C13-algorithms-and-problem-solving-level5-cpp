@@ -140,4 +140,24 @@ public:
 	{
 		DeleteItemAt(_size - 1);
 	}
+
+	int Find(T value)
+	{
+		for (int i = 0; i < _size; i++)
+		{
+			if (dynamicArr[i] == value)
+				return i;
+		}
+		return -1;
+	}
+
+	bool DeleteItem(T value)
+	{
+		int index = Find(value);
+		if (index == -1)
+			return false;
+
+		DeleteItemAt(index);
+		return true
+	}
 };
