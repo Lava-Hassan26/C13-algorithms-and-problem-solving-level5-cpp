@@ -107,4 +107,27 @@ public:
 		delete[] dynamicArr;
 		dynamicArr = nullptr;
 	}
+
+	void DeleteItemAt(int index)
+	{
+		if (dynamicArr == nullptr || index < 0 || index >= _size)
+			return;
+
+		int newSize = _size - 1;
+		tempArr = new T[newSize];
+		int j = 0;
+
+		for (int i = 0; i < _size; i++)
+		{
+			if (i == index)
+				continue;
+
+			tempArr[j] = dynamicArr[i];
+			j++;
+		}
+		delete[] dynamicArr;
+		dynamicArr = tempArr;
+		tempArr = nullptr;
+		_size = newSize;
+	}
 };
