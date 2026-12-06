@@ -130,4 +130,14 @@ public:
 		tempArr = nullptr;
 		_size = newSize;
 	}
+
+	void DeleteFirstItem()
+	{
+		DeleteItemAt(0);
+	}
+
+	void DeleteLastItem()
+	{
+		DeleteItemAt(_size - 1);
+	}
 };
