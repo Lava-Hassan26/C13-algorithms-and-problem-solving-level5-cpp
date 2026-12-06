@@ -5,19 +5,33 @@ using namespace std;
 template<typename T>
 class clsMyDynamicArray
 {
-private:
+protected:
 	int _size = 0;
-	T* dynamicArr;
+	T* tempArr = nullptr;
 
 public:
-	clsMyDynamicArray(int size)
+	T* dynamicArr = nullptr;
+
+	clsMyDynamicArray(int size = 0)
 	{
+		if (size < 0)
+			size = 0;
+
 		_size = size;
 		dynamicArr = new T[_size];
 	}
 
+	~clsMyDynamicArray()
+	{
+		delete[]dynamicArr;
+		dynamicArr = nullptr;
+	}
+
 	void SetItem(int index, T value)
 	{
+		if (index<0 || index>_size - 1)
+			return;
+
 		dynamicArr[index] = value;
 	}
 
@@ -39,5 +53,58 @@ public:
 			cout << dynamicArr[i] << " ";
 		}
 		cout << endl;
+	}
+
+	void Resize(int newSize)
+	{
+		if (newSize == _size || newSize < 0)
+			return;
+
+		tempArr = new T[newSize];
+
+		if (newSize < _size)
+			_size = newSize;
+
+		for (int i = 0; i < _size; i++)
+		{
+			tempArr[i] = dynamicArr[i];
+		}
+
+		_size = newSize;
+		delete[] dynamicArr;
+		dynamicArr = tempArr;
+		tempArr = nullptr;
+	}
+
+	T GetItem(int index)
+	{
+		if (dynamicArr == nullptr || index < 0 || index >= _size)
+			return T{};
+
+		return dynamicArr[index];
+	}
+
+	void Reverse()
+	{
+		if (_size <= 1 || dynamicArr == nullptr)
+			return;
+
+		tempArr = new T[_size];
+
+		for (int i = 0; i < _size; i++)
+		{
+			tempArr[i] = dynamicArr[_size - 1 - i];
+		}
+
+		delete[] dynamicArr;
+		dynamicArr = tempArr;
+		tempArr = nullptr;
+	}
+
+	void Clear()
+	{
+		_size = 0;
+		delete[] dynamicArr;
+		dynamicArr = nullptr;
 	}
 };
